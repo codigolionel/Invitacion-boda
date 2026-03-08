@@ -1,4 +1,4 @@
-/* Barra de navegación elegante con menú hamburguesa en móvil */
+/* Barra de navegación elegante - no tapa el hero, hamburguesa a la derecha */
 import { useState, useEffect } from "react";
 import floralOrnament from "@/assets/floral-ornament.png";
 import { Facebook, Twitter, Instagram } from "lucide-react";
@@ -36,15 +36,29 @@ const WeddingNavbar = () => {
         className={`fixed top-1 left-0 w-full z-50 transition-all duration-500 ${
           scrolled
             ? "bg-background/95 backdrop-blur shadow-sm"
-            : "bg-background/80 backdrop-blur-sm"
+            : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16 md:h-20">
-          {/* Iconos sociales - solo desktop */}
-          <div className="hidden lg:flex items-center gap-3">
-            <Facebook className="w-3.5 h-3.5 text-foreground/50 hover:text-gold transition-colors cursor-pointer" />
-            <Twitter className="w-3.5 h-3.5 text-foreground/50 hover:text-gold transition-colors cursor-pointer" />
-            <Instagram className="w-3.5 h-3.5 text-foreground/50 hover:text-gold transition-colors cursor-pointer" />
+          {/* Logo a la izquierda en móvil, iconos sociales en desktop */}
+          <div className="flex items-center gap-3">
+            {/* Logo móvil */}
+            <button
+              onClick={() => handleNav("#hero")}
+              className="lg:hidden flex items-center cursor-pointer"
+            >
+              <div className="flex items-center gap-1.5">
+                <span className={`font-display text-xl tracking-wider ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>A</span>
+                <img src={floralOrnament} alt="" className={`w-6 h-6 object-contain ${scrolled ? "opacity-70" : "opacity-90 invert"}`} />
+                <span className={`font-display text-xl tracking-wider ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>J</span>
+              </div>
+            </button>
+            {/* Sociales desktop */}
+            <div className="hidden lg:flex items-center gap-3">
+              <Facebook className={`w-3.5 h-3.5 hover:text-gold transition-colors cursor-pointer ${scrolled ? "text-foreground/50" : "text-primary-foreground/70"}`} />
+              <Twitter className={`w-3.5 h-3.5 hover:text-gold transition-colors cursor-pointer ${scrolled ? "text-foreground/50" : "text-primary-foreground/70"}`} />
+              <Instagram className={`w-3.5 h-3.5 hover:text-gold transition-colors cursor-pointer ${scrolled ? "text-foreground/50" : "text-primary-foreground/70"}`} />
+            </div>
           </div>
 
           {/* Links izquierda - solo desktop */}
@@ -53,88 +67,80 @@ const WeddingNavbar = () => {
               <button
                 key={link.label}
                 onClick={() => handleNav(link.href)}
-                className="font-sans text-xs tracking-wedding-wide text-foreground/70 hover:text-gold transition-colors uppercase"
+                className={`font-sans text-xs tracking-wedding-wide hover:text-gold transition-colors uppercase ${scrolled ? "text-foreground/70" : "text-primary-foreground/80"}`}
               >
                 {link.label}
               </button>
             ))}
           </div>
 
-          {/* Hamburguesa - solo móvil */}
+          {/* Logo central - solo desktop */}
+          <button
+            onClick={() => handleNav("#hero")}
+            className="hidden lg:flex flex-col items-center cursor-pointer"
+          >
+            <div className="relative flex items-center gap-2">
+              <span className={`font-display text-2xl md:text-3xl tracking-wider ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>A</span>
+              <img src={floralOrnament} alt="" className={`w-8 h-8 object-contain ${scrolled ? "opacity-70" : "opacity-90 invert"}`} />
+              <span className={`font-display text-2xl md:text-3xl tracking-wider ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>J</span>
+            </div>
+          </button>
+
+          {/* Links derecha - solo desktop */}
+          <div className="hidden lg:flex items-center gap-8">
+            {navLinks.slice(2).map((link) => (
+              <button
+                key={link.label}
+                onClick={() => handleNav(link.href)}
+                className={`font-sans text-xs tracking-wedding-wide hover:text-gold transition-colors uppercase ${scrolled ? "text-foreground/70" : "text-primary-foreground/80"}`}
+              >
+                {link.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Botón RSVP - solo desktop */}
+          <button
+            onClick={() => handleNav("#rsvp")}
+            className={`hidden lg:block border font-sans text-xs tracking-wedding-wide px-6 py-2 transition-all duration-300 uppercase ${
+              scrolled
+                ? "border-gold text-gold hover:bg-gold hover:text-primary-foreground"
+                : "border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10"
+            }`}
+          >
+            RSVP
+          </button>
+
+          {/* Hamburguesa a la derecha - solo móvil */}
           <button
             className="lg:hidden flex flex-col gap-1.5 p-2"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Menú"
           >
             <span
-              className={`block w-5 h-px bg-foreground transition-all duration-300 ${
-                menuOpen ? "rotate-45 translate-y-[3.5px]" : ""
+              className={`block w-5 h-px transition-all duration-300 ${
+                menuOpen ? "rotate-45 translate-y-[3.5px] bg-foreground" : scrolled ? "bg-foreground" : "bg-primary-foreground"
               }`}
             />
             <span
-              className={`block w-5 h-px bg-foreground transition-all duration-300 ${
-                menuOpen ? "opacity-0" : ""
+              className={`block w-5 h-px transition-all duration-300 ${
+                menuOpen ? "opacity-0 bg-foreground" : scrolled ? "bg-foreground" : "bg-primary-foreground"
               }`}
             />
             <span
-              className={`block w-5 h-px bg-foreground transition-all duration-300 ${
-                menuOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
+              className={`block w-5 h-px transition-all duration-300 ${
+                menuOpen ? "-rotate-45 -translate-y-[3.5px] bg-foreground" : scrolled ? "bg-foreground" : "bg-primary-foreground"
               }`}
             />
           </button>
-
-          {/* Logo central */}
-          <button
-            onClick={() => handleNav("#hero")}
-            className="flex flex-col items-center cursor-pointer"
-          >
-            <div className="relative flex items-center gap-2">
-              <span className="font-display text-2xl md:text-3xl text-foreground tracking-wider">A</span>
-              <img src={floralOrnament} alt="" className="w-8 h-8 object-contain opacity-70" />
-              <span className="font-display text-2xl md:text-3xl text-foreground tracking-wider">J</span>
-            </div>
-          </button>
-
-          {/* Links derecha - solo desktop */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.slice(2, 4).map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleNav(link.href)}
-                className="font-sans text-xs tracking-wedding-wide text-foreground/70 hover:text-gold transition-colors uppercase"
-              >
-                {link.label}
-              </button>
-            ))}
-            <button
-              onClick={() => handleNav("#map")}
-              className="font-sans text-xs tracking-wedding-wide text-foreground/70 hover:text-gold transition-colors uppercase"
-            >
-              CONTACT US
-            </button>
-          </div>
-
-          {/* Botón RSVP - solo desktop */}
-          <button
-            onClick={() => handleNav("#rsvp")}
-            className="hidden lg:block border border-gold text-gold font-sans text-xs tracking-wedding-wide px-6 py-2 hover:bg-gold hover:text-primary-foreground transition-all duration-300 uppercase"
-          >
-            RSVP
-          </button>
-
-          {/* Spacer móvil para centrar logo */}
-          <div className="lg:hidden w-10" />
         </div>
       </nav>
 
       {/* Menú móvil desplegable */}
       <div
         className={`fixed inset-0 z-40 bg-background transition-all duration-500 flex flex-col items-center justify-center gap-8 ${
-          menuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
-        style={{ top: 0 }}
       >
         {navLinks.map((link) => (
           <button
