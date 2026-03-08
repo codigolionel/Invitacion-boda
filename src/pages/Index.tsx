@@ -1,4 +1,5 @@
 /* Página principal - invitación de boda */
+import WeddingNavbar from "@/components/WeddingNavbar";
 import HeroSection from "@/components/HeroSection";
 import DateSection from "@/components/DateSection";
 import AboutCouple from "@/components/AboutCouple";
@@ -14,6 +15,7 @@ import WeddingFooter from "@/components/WeddingFooter";
 const Index = () => {
   return (
     <main className="overflow-x-hidden">
+      <WeddingNavbar />
       <HeroSection />
       <DateSection />
       <AboutCouple />

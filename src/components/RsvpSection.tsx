@@ -18,7 +18,7 @@ const RsvpSection = () => {
     "w-full bg-transparent border-b border-beige-dark focus:border-gold outline-none py-3 font-sans text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors";
 
   return (
-    <section className="py-20 md:py-28 bg-beige">
+    <section id="rsvp" className="py-20 md:py-28 bg-beige">
       <div ref={ref} className={`max-w-2xl mx-auto px-4 text-center transition-all duration-1000 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}>
