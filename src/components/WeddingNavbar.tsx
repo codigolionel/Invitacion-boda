@@ -96,7 +96,7 @@ const WeddingNavbar = () => {
       }`}>
         {navLinks.map((link) => (
           <button key={link.label} onClick={() => handleNav(link.href)}
-            className="font-display text-xl tracking-wedding-wide text-foreground/80 hover:text-gold transition-colors uppercase">
+            className="font-display text-sm tracking-wedding-wide text-foreground/80 hover:text-gold transition-colors uppercase">
             {link.label}
           </button>
         ))}
