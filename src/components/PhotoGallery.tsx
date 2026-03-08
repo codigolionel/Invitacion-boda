@@ -25,29 +25,23 @@ const PhotoGallery = () => {
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}>
         <div className="text-center mb-14">
-          <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">Photo Gallery</p>
+          <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">Galería de Fotos</p>
           <h2 className="font-display text-3xl md:text-5xl tracking-wedding uppercase text-foreground font-light">
-            Captured Moments of Our Love
+            Momentos Capturados de Nuestro Amor
           </h2>
         </div>
 
-        {/* Grid masonry */}
         <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[200px] md:auto-rows-[220px] gap-3">
           {photos.map((photo, i) => (
             <div key={i} className={`${photo.span} overflow-hidden rounded-sm group cursor-pointer`}>
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 group-hover:shadow-lg"
-              />
+              <img src={photo.src} alt={photo.alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 group-hover:shadow-lg" />
             </div>
           ))}
         </div>
 
-        {/* Botón ver más */}
         <div className="text-center mt-10">
           <button className="font-sans text-xs tracking-wedding-wide uppercase border border-gold text-gold px-8 py-3 hover:bg-gold hover:text-primary-foreground transition-all duration-300">
-            View All
+            Ver Todas
           </button>
         </div>
       </div>
