@@ -5,7 +5,7 @@ const MapSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section ref={ref} className={`transition-all duration-1000 ${
+    <section id="map" ref={ref} className={`transition-all duration-1000 ${
       isVisible ? "opacity-100" : "opacity-0"
     }`}>
       <div className="w-full h-[400px] md:h-[500px] relative">

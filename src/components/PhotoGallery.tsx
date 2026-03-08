@@ -20,7 +20,7 @@ const PhotoGallery = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section id="gallery" className="py-20 md:py-28 bg-background">
       <div ref={ref} className={`max-w-6xl mx-auto px-4 transition-all duration-1000 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}>
