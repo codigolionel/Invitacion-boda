@@ -21,37 +21,21 @@ const AboutCouple = () => {
             brideVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          {/* Fotos de la novia */}
           <div className="grid grid-cols-2 gap-3">
-            <img
-              src={brideImg}
-              alt="Amelia, la novia"
-              className="w-full h-72 md:h-96 object-cover rounded-sm col-span-2"
-            />
-            <img
-              src={couple1}
-              alt="Pareja juntos"
-              className="w-full h-40 object-cover rounded-sm"
-            />
-            <img
-              src={couple3}
-              alt="Pareja riendo"
-              className="w-full h-40 object-cover rounded-sm"
-            />
+            <img src={brideImg} alt="Amelia, la novia" className="w-full h-72 md:h-96 object-cover rounded-sm col-span-2" />
+            <img src={couple1} alt="Pareja juntos" className="w-full h-40 object-cover rounded-sm" />
+            <img src={couple3} alt="Pareja riendo" className="w-full h-40 object-cover rounded-sm" />
           </div>
 
-          {/* Info de la novia */}
           <div className="text-center md:text-left">
-            <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">
-              The Bride
-            </p>
+            <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">La Novia</p>
             <h2 className="font-display text-3xl md:text-4xl tracking-wedding uppercase text-foreground mb-6 font-light">
               Amelia Racine
             </h2>
             <p className="text-muted-foreground font-sans text-sm leading-relaxed mb-6 font-light max-w-md">
-              A dreamer with a heart full of love and laughter. Amelia's warmth and grace have
-              touched everyone fortunate enough to cross her path. With her radiant smile and gentle
-              spirit, she turns every ordinary moment into something magical.
+              Una soñadora con el corazón lleno de amor y alegría. La calidez y gracia de Amelia
+              han tocado a todos los que han tenido la fortuna de cruzarse en su camino. Con su
+              sonrisa radiante y espíritu gentil, convierte cada momento ordinario en algo mágico.
             </p>
             <div className="flex gap-4 justify-center md:justify-start">
               <Instagram className="w-4 h-4 text-muted-foreground hover:text-gold transition-colors cursor-pointer" />
@@ -61,7 +45,6 @@ const AboutCouple = () => {
           </div>
         </div>
 
-        {/* Ornamento central */}
         <img src={floralOrnament} alt="" className="w-16 mx-auto mb-20 md:mb-28 opacity-60" />
 
         {/* Bloque del novio */}
@@ -71,18 +54,15 @@ const AboutCouple = () => {
             groomVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          {/* Info del novio */}
           <div className="text-center md:text-right order-2 md:order-1">
-            <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">
-              The Groom
-            </p>
+            <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">El Novio</p>
             <h2 className="font-display text-3xl md:text-4xl tracking-wedding uppercase text-foreground mb-6 font-light">
               James Cameron
             </h2>
             <p className="text-muted-foreground font-sans text-sm leading-relaxed mb-6 font-light max-w-md md:ml-auto">
-              A devoted soul whose strength and kindness know no bounds. James brings joy and
-              stability to every room he enters. His unwavering dedication and tender heart make
-              him the perfect partner for life's greatest adventure.
+              Un alma devota cuya fortaleza y bondad no conocen límites. James lleva alegría y
+              estabilidad a cada lugar al que llega. Su dedicación inquebrantable y corazón tierno
+              lo convierten en el compañero perfecto para la aventura más grande de la vida.
             </p>
             <div className="flex gap-4 justify-center md:justify-end">
               <Instagram className="w-4 h-4 text-muted-foreground hover:text-gold transition-colors cursor-pointer" />
@@ -91,23 +71,10 @@ const AboutCouple = () => {
             </div>
           </div>
 
-          {/* Fotos del novio */}
           <div className="grid grid-cols-2 gap-3 order-1 md:order-2">
-            <img
-              src={groomImg}
-              alt="James, el novio"
-              className="w-full h-72 md:h-96 object-cover rounded-sm col-span-2"
-            />
-            <img
-              src={couple1}
-              alt="Pareja juntos"
-              className="w-full h-40 object-cover rounded-sm"
-            />
-            <img
-              src={couple3}
-              alt="Momentos románticos"
-              className="w-full h-40 object-cover rounded-sm"
-            />
+            <img src={groomImg} alt="James, el novio" className="w-full h-72 md:h-96 object-cover rounded-sm col-span-2" />
+            <img src={couple1} alt="Pareja juntos" className="w-full h-40 object-cover rounded-sm" />
+            <img src={couple3} alt="Momentos románticos" className="w-full h-40 object-cover rounded-sm" />
           </div>
         </div>
       </div>

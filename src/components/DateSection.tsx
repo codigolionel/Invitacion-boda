@@ -30,45 +30,40 @@ const DateSection = () => {
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       >
-        {/* Ornamento */}
         <img src={floralOrnament} alt="" className="w-20 mx-auto mb-6 opacity-80" />
 
-        {/* Save the date */}
         <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">
-          Save the Date
+          Reserva la Fecha
         </p>
         <h2 className="font-display text-3xl md:text-5xl tracking-wedding text-foreground mb-10 uppercase font-light">
-          Saturday | 14 February 2024
+          Sábado | 14 de Febrero 2024
         </h2>
 
-        {/* Divisor */}
         <div className="w-16 h-px bg-gold mx-auto mb-10 opacity-50" />
 
-        {/* Ceremonia y recepción */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
           <div>
             <h3 className="font-display text-xl tracking-wedding uppercase text-foreground mb-2">
-              The Ceremony
+              La Ceremonia
             </h3>
-            <p className="text-muted-foreground font-sans text-sm font-light">Saint Patrick Church</p>
+            <p className="text-muted-foreground font-sans text-sm font-light">Iglesia San Patricio</p>
             <p className="text-gold font-sans text-sm">10:00 AM</p>
           </div>
           <div>
             <h3 className="font-display text-xl tracking-wedding uppercase text-foreground mb-2">
-              The Reception
+              La Recepción
             </h3>
-            <p className="text-muted-foreground font-sans text-sm font-light">Grand Palace Hall</p>
+            <p className="text-muted-foreground font-sans text-sm font-light">Salón Gran Palacio</p>
             <p className="text-gold font-sans text-sm">1:00 PM</p>
           </div>
         </div>
 
-        {/* Countdown */}
         <div className="grid grid-cols-4 gap-4 max-w-md mx-auto">
           {[
-            { value: timeLeft.days, label: "Days" },
-            { value: timeLeft.hours, label: "Hours" },
-            { value: timeLeft.minutes, label: "Minutes" },
-            { value: timeLeft.seconds, label: "Seconds" },
+            { value: timeLeft.days, label: "Días" },
+            { value: timeLeft.hours, label: "Horas" },
+            { value: timeLeft.minutes, label: "Minutos" },
+            { value: timeLeft.seconds, label: "Segundos" },
           ].map((item) => (
             <div key={item.label} className="text-center">
               <div className="font-display text-3xl md:text-4xl text-foreground mb-1">

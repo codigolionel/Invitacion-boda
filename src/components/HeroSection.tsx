@@ -36,8 +36,8 @@ const HeroSection = () => {
 
         {/* Subtítulo */}
         <p className="font-sans text-sm md:text-base tracking-wedding opacity-85 max-w-md leading-relaxed font-light">
-          Together With Their Families<br />
-          Invite You To Celebrate Their Wedding
+          Junto a Sus Familias<br />
+          Los Invitan a Celebrar Su Boda
         </p>
 
         {/* Indicador de scroll */}

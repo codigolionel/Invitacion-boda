@@ -10,8 +10,7 @@ const RsvpSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Aquí se enviaría el formulario
-    alert("Thank you for your RSVP!");
+    alert("¡Gracias por confirmar tu asistencia!");
   };
 
   const inputClasses =
@@ -22,72 +21,46 @@ const RsvpSection = () => {
       <div ref={ref} className={`max-w-2xl mx-auto px-4 text-center transition-all duration-1000 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}>
-        <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">RSVP</p>
+        <p className="text-gold tracking-wedding-wide text-xs font-sans uppercase mb-3">Confirmación</p>
         <h2 className="font-display text-3xl md:text-5xl tracking-wedding uppercase text-foreground mb-4 font-light">
-          We Can't Wait To See You
+          No Podemos Esperar Para Verte
         </h2>
         <p className="text-muted-foreground font-sans text-sm font-light mb-12">
-          Kindly respond by January 15, 2024
+          Por favor confirma antes del 15 de enero de 2024
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-6 text-left">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <input
-              type="text"
-              placeholder="Your Name"
-              required
-              className={inputClasses}
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            />
-            <input
-              type="email"
-              placeholder="Your Email"
-              required
-              className={inputClasses}
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            />
+            <input type="text" placeholder="Tu Nombre" required className={inputClasses}
+              value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
+            <input type="email" placeholder="Tu Email" required className={inputClasses}
+              value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <select
-              className={`${inputClasses} cursor-pointer`}
-              value={formData.guests}
-              onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-            >
-              <option value="1">1 Guest</option>
-              <option value="2">2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
+            <select className={`${inputClasses} cursor-pointer`}
+              value={formData.guests} onChange={(e) => setFormData({ ...formData, guests: e.target.value })}>
+              <option value="1">1 Invitado</option>
+              <option value="2">2 Invitados</option>
+              <option value="3">3 Invitados</option>
+              <option value="4">4 Invitados</option>
             </select>
-            <select
-              className={`${inputClasses} cursor-pointer`}
-              value={formData.meal}
-              onChange={(e) => setFormData({ ...formData, meal: e.target.value })}
-            >
-              <option value="">Meal Preference</option>
-              <option value="meat">Meat</option>
-              <option value="fish">Fish</option>
-              <option value="vegetarian">Vegetarian</option>
-              <option value="vegan">Vegan</option>
+            <select className={`${inputClasses} cursor-pointer`}
+              value={formData.meal} onChange={(e) => setFormData({ ...formData, meal: e.target.value })}>
+              <option value="">Preferencia de Menú</option>
+              <option value="meat">Carne</option>
+              <option value="fish">Pescado</option>
+              <option value="vegetarian">Vegetariano</option>
+              <option value="vegan">Vegano</option>
             </select>
           </div>
 
-          <textarea
-            placeholder="Your Message (optional)"
-            rows={3}
-            className={`${inputClasses} resize-none`}
-            value={formData.message}
-            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          />
+          <textarea placeholder="Tu Mensaje (opcional)" rows={3} className={`${inputClasses} resize-none`}
+            value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} />
 
           <div className="text-center pt-4">
-            <button
-              type="submit"
-              className="font-sans text-xs tracking-wedding-wide uppercase bg-gold text-primary-foreground px-12 py-4 hover:bg-gold-dark transition-all duration-300"
-            >
-              RSVP Now
+            <button type="submit" className="font-sans text-xs tracking-wedding-wide uppercase bg-gold text-primary-foreground px-12 py-4 hover:bg-gold-dark transition-all duration-300">
+              Confirmar Asistencia
             </button>
           </div>
         </form>
