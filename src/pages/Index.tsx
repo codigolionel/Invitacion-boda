@@ -1,4 +1,5 @@
 /* Página principal - invitación de boda */
+import WeddingNavbar from "@/components/WeddingNavbar";
 import HeroSection from "@/components/HeroSection";
 import DateSection from "@/components/DateSection";
 import AboutCouple from "@/components/AboutCouple";
