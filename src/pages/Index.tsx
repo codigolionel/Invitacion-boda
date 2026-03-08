@@ -14,6 +14,7 @@ import WeddingFooter from "@/components/WeddingFooter";
 const Index = () => {
   return (
     <main className="overflow-x-hidden">
+      <WeddingNavbar />
       <HeroSection />
       <DateSection />
       <AboutCouple />
