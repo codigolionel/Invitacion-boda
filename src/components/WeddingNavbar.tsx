@@ -91,9 +91,9 @@ const WeddingNavbar = () => {
         </div>
       </nav>
 
-      <div className={`fixed inset-0 z-40 bg-background/85 backdrop-blur-md transition-all duration-500 flex flex-col items-center justify-center gap-8 ${
+      <div className={`fixed inset-0 z-40 backdrop-blur-md transition-all duration-500 flex flex-col items-center justify-center gap-8 ${
         menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-      }`}>
+      }`} style={{ backgroundColor: 'hsla(40, 20%, 97%, 0.75)' }}>
         {navLinks.map((link) => (
           <button key={link.label} onClick={() => handleNav(link.href)}
             className="font-display text-sm tracking-wedding-wide text-foreground/80 hover:text-gold transition-colors uppercase">
