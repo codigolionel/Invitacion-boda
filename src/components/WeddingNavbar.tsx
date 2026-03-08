@@ -91,7 +91,7 @@ const WeddingNavbar = () => {
         </div>
       </nav>
 
-      <div className={`fixed inset-0 z-40 bg-background transition-all duration-500 flex flex-col items-center justify-center gap-8 ${
+      <div className={`fixed inset-0 z-40 bg-background/85 backdrop-blur-md transition-all duration-500 flex flex-col items-center justify-center gap-8 ${
         menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       }`}>
         {navLinks.map((link) => (
